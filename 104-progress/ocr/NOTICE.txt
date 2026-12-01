@@ -1,0 +1,8 @@
+Traditional Chinese text recognition model: chinese_cht_PP-OCRv3_rec_mobile.onnx
+PaddleOCR (Apache License 2.0), distributed in ONNX format by RapidAI/RapidOCR.
+https://github.com/PaddlePaddle/PaddleOCR
+https://github.com/RapidAI/RapidOCR
+Dictionary: PaddleOCR ppocr/utils/dict/chinese_cht_dict.txt (Apache License 2.0).
+ONNX Runtime Web (MIT): https://github.com/microsoft/onnxruntime
+Tesseract.js (Apache License 2.0): https://github.com/naptha/tesseract.js
+No candidate photos or resumes are included in these public recognition assets.
