@@ -3,7 +3,7 @@ export class SyncError extends Error {
 }
 
 export function createLiveClient(endpoint,{fetchImpl=fetch}={}) {
-  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) throw new Error('同步服務網址無效。');
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)&&endpoint!=='https://recruitment-hq-sync-sona.ysqx9jcdrm.chatgpt.site/api/overview') throw new Error('同步服務網址無效。');
   let token='',generation=0,controller=null;
   async function post(body){
     const current=generation;
@@ -11,10 +11,9 @@ export function createLiveClient(endpoint,{fetchImpl=fetch}={}) {
     const timer=setTimeout(()=>requestController.abort(),30000);
     try{
       const response=await fetchImpl(endpoint,{method:'POST',redirect:'follow',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:requestController.signal});
-      if(!response.ok) throw new SyncError('無法連接同步服務，請稍後重試。',response.status);
       const result=await response.json();
       if(current!==generation) return null;
-      if(result.status!==200) throw new SyncError(result.error||'來源資料讀取失敗。',result.status);
+      if(!response.ok||result.status!==200) throw new SyncError(result.error||'來源資料讀取失敗。',result.status||response.status);
       return result;
     }catch(error){
       if(current!==generation)return null;
